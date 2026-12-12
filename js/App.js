@@ -1,7 +1,4 @@
-const tareas = [
-  { titulo: "Sacar al perro", prioridad: "alta", estado: "pendiente" },
-  { titulo: "Hacer Tarea", prioridad: "media", estado: "pendiente" },
-];
+let tareas = [];
 
 function esTituloValido(titulo) {
   return titulo.length >= 3 && titulo.length <= 80;
@@ -26,7 +23,25 @@ function listar() {
   }
 }
 
+async function cargarTareas() {
+  try {
+    const respuesta = await fetch("Datos/actividades.json");
+
+    if (!respuesta.ok) {
+      throw new Error("No se pudo cargar");
+    }
+
+    tareas = await respuesta.json();
+
+    renderTareas();
+
+  } catch (error) {
+    aviso.textContent = "No se pudieron cargar las tareas. Intenta recargar.";
+  }
+}
+
 const lista = document.querySelector("#lista-tareas");
+const aviso = document.querySelector("#aviso");
 
 lista.addEventListener("click", (e) => {
   const li = e.target.closest("li");
@@ -51,7 +66,7 @@ function renderTareas() {
   const formulario = document.querySelector("#form-tarea");
 const campoTitulo = document.querySelector("#titulo");
 const campoPrioridad = document.querySelector("#prioridad");
-const aviso = document.querySelector("#aviso");
+
 
 formulario.addEventListener("submit", (e) => {
   e.preventDefault();
@@ -110,5 +125,4 @@ formulario.addEventListener("submit", (e) => {
 }
 
 
-renderTareas();
-
+cargarTareas();

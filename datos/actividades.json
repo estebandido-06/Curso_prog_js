@@ -1,0 +1,4 @@
+[
+  { "titulo": "Sacar al perro", "prioridad": "Media", "estado": "pendiente" },
+  { "titulo": "Hacer Tarea", "prioridad": "alta", "estado": "pendiente" }
+]
