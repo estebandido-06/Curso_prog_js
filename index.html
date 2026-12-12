@@ -15,7 +15,7 @@
 <main>
   <section>
     <h2>Tareas de hoy</h2>
-    <ul class="tareas-de-hoy">
+    <ul id="lista-tareas">
       <li>Sacar al perro <span class="alta">alta</span></li>
       <li>Hacer Tarea <span class="media">media</span></li>
     </ul>
@@ -23,7 +23,7 @@
 
   <section>
     <h2>Nueva tarea</h2>
-    <form>
+    <form id="form-tarea">
       <label for="titulo">Título de la tarea</label>
       <input type="text" id="titulo" required maxlength="80">
   
@@ -38,6 +38,7 @@
       </select>
 
       <button>Crear tarea</button>
+      <p id="aviso"></p>
     </form>
   </section>
 </main>
